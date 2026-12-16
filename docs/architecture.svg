@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="907" height="452" viewBox="0 0 907 452" role="img" aria-labelledby="title description">
+  <title id="title">The ten-armed bandit testbed · Architecture and data flow</title>
+  <desc id="description">Agent selects arm → Bandit returns reward. Bandit returns reward → Update Q via sample average. Update Q via sample average → Agent selects arm. one step, repeated 1000x → 2000-run averages. 2000-run averages → avg_reward.png. 2000-run averages → optimal_action.png.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-loop" class="glyph"><path d="M5 20a19 19 0 0 1 35-7l2 4m0-12v12H30m13 11a19 19 0 0 1-35 7l-2-4m0 12V31h12"/></g>
+    <g id="i-play" class="glyph"><circle cx="24" cy="24" r="20"/><path d="M19 14v20l15-10z"/></g>
+    <g id="i-rank" class="glyph"><path d="M6 9h36M6 24h26M6 39h15" stroke-width="6"/></g>
+    <g id="i-scale" class="glyph"><path d="M24 5v36m-10 1h20M6 12h36M10 12 2 29q8 10 16 0Zm28 0-8 17q8 10 16 0ZM2 29h16m12 0h16"/></g>
+  </defs>
+  <rect x="1" y="1" width="905" height="450" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <rect class="panel" x="8" y="8" width="335" height="384" rx="17"/>
+    <g class="gray"><path d="M193.9,138.3 C189.72,148.18 185.06,159.18 180.59,169.73" class="edge-bg"/><path d="M193.9,138.3 C189.72,148.18 185.06,159.18 180.59,169.73" class="edge"/><polygon class="arrow" points="183.96,171.02 176.63,179.1 177.32,168.21"/></g>
+    <g class="gray"><path d="M165.92,251.26 C167.33,260.84 168.91,271.51 170.45,281.91" class="edge-bg"/><path d="M165.92,251.26 C167.33,260.84 168.91,271.51 170.45,281.91" class="edge"/><polygon class="arrow" points="173.98,281.16 171.92,291.88 166.85,282.22"/></g>
+    <g class="gray"><path d="M263.92,295.51 C281.17,283.84 297.03,269.14 307,251 321.55,224.51 320.19,210.19 307,183 300.38,169.36 290.09,157.39 278.61,147.18" class="edge-bg"/><path d="M263.92,295.51 C281.17,283.84 297.03,269.14 307,251 321.55,224.51 320.19,210.19 307,183 300.38,169.36 290.09,157.39 278.61,147.18" class="edge"/><polygon class="arrow" points="276.51,150.13 270.83,140.81 281.08,144.55"/></g>
+    <g class="gray"><path d="M343,159.69 C357.66,165.63 372.36,171.58 386.42,177.28" class="edge-bg"/><path d="M343,159.69 C357.66,165.63 372.36,171.58 386.42,177.28" class="edge"/><polygon class="arrow" points="387.75,173.93 395.94,181.14 385.04,180.61"/></g>
+    <g class="gray"><path d="M480.26,251.26 C479.7,261.99 479.07,274.09 478.47,285.64" class="edge-bg"/><path d="M480.26,251.26 C479.7,261.99 479.07,274.09 478.47,285.64" class="edge"/><polygon class="arrow" points="482.07,285.78 477.94,295.88 474.87,285.41"/></g>
+    <g class="gray"><path d="M554.94,251.42 C583.94,264.7 617.51,280.09 647.64,293.89" class="edge-bg"/><path d="M554.94,251.42 C583.94,264.7 617.51,280.09 647.64,293.89" class="edge"/><polygon class="arrow" points="648.88,290.49 656.74,298.06 645.87,297.04"/></g>
+    <rect fill="var(--cluster)" x="57" y="12" width="237" height="34" rx="8"/><text x="175.5" y="34.6" class="head">one step, repeated 1000x</text>
+    <g class="green"><rect class="node" x="92.5" y="70" width="231" height="68" rx="14"/><circle class="well" cx="123.5" cy="104" r="20"/><use xlink:href="#i-rank" transform="translate(110.3,90.8) scale(.55)"/><text x="229" y="110" class="main">Agent selects arm</text></g>
+    <g class="violet"><rect class="node" x="28.5" y="183" width="265" height="68" rx="14"/><circle class="well" cx="59.5" cy="217" r="20"/><use xlink:href="#i-scale" transform="translate(46.3,203.8) scale(.55)"/><text x="182" y="223" class="main">Bandit returns reward</text></g>
+    <g class="violet"><rect class="node" x="49.5" y="296" width="257" height="76" rx="14"/><circle class="well" cx="80.5" cy="334" r="20"/><use xlink:href="#i-loop" transform="translate(67.3,320.8) scale(.55)"/><text x="199" y="328.5" class="main">Update Q via sample</text><text x="199" y="351.5" class="main">average</text></g>
+    <g class="blue"><rect class="node" x="363" y="183" width="238" height="68" rx="14"/><circle class="well" cx="394" cy="217" r="20"/><use xlink:href="#i-play" transform="translate(380.8,203.8) scale(.55)"/><text x="503" y="223" class="main">2000-run averages</text></g>
+    <g class="violet"><rect class="node" x="368.5" y="300" width="215" height="68" rx="14"/><circle class="well" cx="399.5" cy="334" r="20"/><use xlink:href="#i-scale" transform="translate(386.3,320.8) scale(.55)"/><text x="497" y="340" class="main">avg_reward.png</text></g>
+    <g class="green"><rect class="node" x="611" y="300" width="244" height="68" rx="14"/><circle class="well" cx="642" cy="334" r="20"/><use xlink:href="#i-check" transform="translate(628.8,320.8) scale(.55)"/><text x="754" y="340" class="main">optimal_action.png</text></g>
+  </g>
+</svg>
