@@ -18,7 +18,7 @@ post-training, A/B testing, ad serving, clinical trials...).
 ## The testbed
 
 - Each of the ten arms has true value $`q_*(a)\sim\mathcal{N}(0,1)`$ and pays a reward drawn from $`\mathcal{N}(q_*(a),1)`$.
-- Agents keep **sample-average** estimates `Q(a)` (incremental update).
+- Agents keep **sample-average** estimates $`Q(a)`$ (incremental update).
 - Results are averaged over 2000 independent bandit problems, 1000 steps each.
 
 ## Strategies compared
